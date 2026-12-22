@@ -76,6 +76,31 @@
         display: inline-block; background: #2e8b57; color: #fff; font-weight: bold;
         padding: 2px 12px; border-radius: 14px; font-size: 0.85em; margin-bottom: 0.6em;
       }
+      .venue-badge {
+        display: inline-block; margin-top: 0.4em; padding: 4px 16px; border-radius: 16px;
+        background: #1f6f78; color: #fff; font-weight: bold; font-size: 1.1rem; letter-spacing: 0.03em;
+      }
+      .cost-tables { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+      .cost-tables > div { flex: 1 1 320px; max-width: 460px; }
+      .cost-tables .perf-table td:first-child { text-align: left; }
+      .cost-tables .perf-table td:last-child { text-align: right; }
+      /* Affiliations row */
+      .affs { border-top: 1px solid #e3e8ee; padding: 2.5rem 1rem 2rem; text-align: center; }
+      .affs-lab {
+        display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+        text-transform: uppercase; color: #1f6f78; margin-bottom: 1.6rem;
+      }
+      .affs-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 28px 64px; }
+      .affs-row > * {
+        display: flex; flex-direction: column; align-items: center; gap: 12px;
+        text-decoration: none; color: #555; transition: transform .2s;
+      }
+      .affs-row .lg { height: 52px; display: flex; align-items: center; justify-content: center; }
+      .affs-row img { width: auto; mix-blend-mode: multiply; }
+      .affs-row span { font-size: 0.9rem; max-width: 190px; line-height: 1.4; }
+      .affs-row sup { color: #1f6f78; font-weight: 600; }
+      .affs-row a:hover { transform: translateY(-2px); }
+      .affs-row a:hover span { color: #1a1a1a; }
   </style>
 </head>
 
@@ -96,8 +121,9 @@
             </h1>
 
             <h2 class="title is-3 publication-title is-bold" style="margin-top:-0.1em; margin-right: 30px; margin-left: 30px; font-size: 2.5rem;">
-              Query-Adaptive Agentic Workflow Optimization through Precompute-and-Reuse
+              Query-Adaptive Agentic Workflows Optimization through Precompute-and-Reuse
             </h2>
+            <div class="venue-badge">NeurIPS 2026</div>
 
             <div class="is-size-5 publication-authors" style="margin-top:1em;">
               <span class="author-block">
@@ -116,12 +142,16 @@
                 <a href="https://scholar.google.com/citations?user=Uzx8nLoAAAAJ&hl=en">Mohammad Rostami</a><sup>2</sup>,
               </span>
               <span class="author-block">
-                <a href="https://furong-huang.com/">Furong Huang</a><sup>1</sup>
+                <a href="https://furong-huang.com/">Furong Huang</a><sup>1,&forall;,&dagger;</sup>
               </span>
             </div>
             <div class="is-size-5 publication-authors" style="margin-top:1em;">
-              <span class="author-block"><sup>1</sup>University of Maryland, College Park,</span>
-              <span class="author-block"><sup>2</sup>Amazon</span>
+              <span class="author-block"><sup>1</sup>University of Maryland, College Park&nbsp;&nbsp;</span>
+              <span class="author-block"><sup>2</sup>Amazon&nbsp;&nbsp;</span>
+              <span class="author-block"><sup>&forall;</sup>All Purpose AI</span>
+            </div>
+            <div class="is-size-6 publication-authors" style="margin-top:0.4em; color:#666;">
+              <sup>&dagger;</sup>Corresponding author: <a href="mailto:furongh@umd.edu">furongh@umd.edu</a>
             </div>
 
             <!-- Links -->
@@ -153,19 +183,19 @@
       <br>
       <div class="content has-text-justified" style="max-width: 95%; font-size: 1.2em; margin: 0 auto; line-height: 1.55;">
         <p style="text-align:justify; color:rgb(31, 30, 30);">
-          LLM-based multi-agent systems are increasingly powerful, but current agentic workflow optimization paradigms make an unsatisfying trade-off. <b>Task-level</b> methods spend substantial offline compute yet deploy only a single workflow, leaving complementary candidates unused, while <b>query-level</b> methods synthesize a new workflow for each query at substantial inference cost.
+          An agentic system's capabilities depend on both its language model and the <b>harness</b> that organizes its work. Workflow design optimizes a central part of the harness: how a task is decomposed, which roles agents assume, and how their outputs are coordinated and checked. However, current agentic workflow optimization paradigms make an unsatisfying trade-off. <b>Task-level</b> methods search offline but deploy only a single workflow, leaving complementary candidates unused, while <b>query-level</b> generators synthesize a new workflow for each query at substantial inference cost.
         </p>
         <p style="text-align:justify; color:rgb(31, 30, 30);">
-          Our motivating analysis shows that these paradigms are more <b>complementary than competing</b>: workflows discovered during offline search often solve different subsets of queries, and many queries handled by expensive query-level generation can already be solved by cheaper precomputed workflows. This suggests a different objective: rather than searching for one universally best workflow or regenerating a workflow for every instance, we should build a <b>compact bank of reusable, complementary workflows</b> and select among them adaptively at inference time.
+          Our motivating analysis shows that workflows discovered offline solve different subsets of queries, and many queries handled by expensive query-level generation can already be solved by cheaper precomputed workflows. These observations motivate <b>precompute-and-reuse</b>: building a <b>compact bank of complementary workflows</b> offline and selecting among them adaptively at inference time. Doing so requires solving three coupled problems: generating complementary rather than redundant candidates, compressing them into a deployable portfolio, and assigning each query to the right workflow under a performance–cost trade-off.
         </p>
         <p style="text-align:justify; color:rgb(31, 30, 30);">
-          To this end, we present <span class="flowbank">FlowBank</span>, a three-stage framework for portfolio-based agentic workflow optimization:
-          <b>(i) Diversifying</b> proposes <i>DiverseFlow</i> to steer search toward under-covered queries and produce a high-coverage candidate pool;
+          To this end, we present <span class="flowbank">FlowBank</span>, a precompute-and-reuse framework for portfolio-based agentic workflow optimization:
+          <b>(i) Diversifying</b> uses <i>DiverseFlow</i> to steer search toward under-covered queries and produce a high-coverage candidate pool;
           <b>(ii) Curating</b> proposes <i>CuraFlow</i> to compress this pool into a compact portfolio with minimal redundancy; and
-          <b>(iii) Matching</b> casts deployment as edge-value prediction on a query–workflow bipartite graph and routes each incoming query to the portfolio member with the best predicted utility.
+          <b>(iii) Matching</b> learns a query–workflow utility predictor that selects one portfolio member under a performance–cost trade-off, including a dynamic generation option when useful.
         </p>
         <p style="text-align:justify; color:rgb(31, 30, 30);">
-          Across <b>five benchmarks</b>, <span class="flowbank">FlowBank</span> achieves the highest average score among the evaluated methods while remaining cost-competitive, improving over the strongest automated and handcrafted baselines by <b>4.26%</b> and <b>14.92%</b> relative, respectively.
+          Across <b>five benchmarks</b>, <span class="flowbank">FlowBank</span> achieves the highest average score among the evaluated methods while remaining cost-competitive, improving over the strongest automated and handcrafted baselines by <b>3.00</b> and <b>9.53</b> percentage points, respectively.
         </p>
       </div>
 
@@ -175,9 +205,11 @@
             <img class="figure-image" src="website/img/teaser.png" alt="FlowBank overview"
                  style="max-width: 92%; text-align:center; margin-bottom:1rem;"/>
             <figcaption class="figure-caption" style="font-style: normal;">
-              <b>Figure 1.</b> <span class="flowbank">FlowBank</span> turns workflows from one-shot solutions into reusable assets.
-              <b>Left:</b> rather than committing to a single universal workflow or generating a new workflow for every query, <span class="flowbank">FlowBank</span> builds a compact portfolio of complementary workflows offline and assigns each query to the member with the best predicted utility.
-              <b>Right:</b> this portfolio view recovers query-level adaptivity without the full per-query generation cost, yielding a stronger performance–cost trade-off across five benchmarks. (The plotted cost axis is inverted so that higher values correspond to lower actual cost.)
+              <b>Figure 1. Query-adaptive workflow deployment through precompute-and-reuse.</b>
+              <b>(a)</b> Task-level methods deploy one fixed workflow, while query-level methods generate a workflow for each query.
+              <span class="flowbank">FlowBank</span> discovers and curates a portfolio offline, then selects one member to execute for each incoming query.
+              <b>(b)</b> Average performance and online cost across five benchmarks for representative methods.
+              <span class="flowbank">FlowBank</span> achieves the highest average performance and lies on the Pareto frontier.
             </figcaption>
           </figure>
         </div>
@@ -186,8 +218,8 @@
       <div class="content has-text-justified" style="max-width: 95%; font-size: 1.2em; margin: 1rem auto 0 auto; line-height: 1.55;">
         <h3 class="title is-4" style="text-align:left; margin-top: 1rem; margin-bottom: 1rem; font-size: 1.5em;">Contributions</h3>
         <ul style="margin-left: 1em;">
-          <li style="margin-bottom: 0.6em;">We identify two under-exploited forms of <b>workflow complementarity</b>: discarded task-level workflows retain set-level reuse value, and part of the gain from query-level generation can be recovered through adaptive reuse of cheaper precomputed workflows.</li>
-          <li style="margin-bottom: 0.6em;">We propose <span class="flowbank">FlowBank</span>, a <b>three-stage framework</b> that builds a reusable workflow bank through diversified search, coverage-aware curation, and graph-based query-adaptive matching.</li>
+          <li style="margin-bottom: 0.6em;">We identify two under-exploited forms of <b>workflow complementarity</b>: discarded task-level workflows retain set-level reuse value, and many queries handled by expensive query-level generation can also be solved by cheaper precomputed workflows.</li>
+          <li style="margin-bottom: 0.6em;">We propose <span class="flowbank">FlowBank</span>, a <b>three-stage framework</b> that builds and adaptively reuses a complementary workflow bank through pool-aware query reweighting for discovery, coverage-aware combinatorial curation, and utility prediction on a query–workflow bipartite graph.</li>
           <li>We show <span class="flowbank">FlowBank</span> achieves the strongest average performance and competitive performance–cost trade-offs across five benchmarks, validating portfolio-based workflow reuse as a stronger alternative to committing to a single workflow or a single paradigm.</li>
         </ul>
       </div>
@@ -214,7 +246,7 @@
             <img class="figure-image" src="website/img/motivation_coverage.png" alt="Coverage of workflow sets"
                  style="max-width: 78%; margin-bottom:0.6rem;"/>
             <figcaption class="figure-caption" style="font-style: normal;">
-              <b>Figure 2.</b> Coverage on MATH for workflow sets built from AFlow candidates. Coverage rises steadily with set size $k$, and the combinatorially best size-$k$ subset (orange) consistently beats the top-$k$ accuracy set (blue) — accuracy-based construction is suboptimal for set coverage.
+              <b>Figure 2.</b> Coverage on MATH for workflow sets built from the 20 AFlow candidates. Coverage rises steadily with set size $k$, and the combinatorially best size-$k$ subset (orange) consistently beats the top-$k$ accuracy set (blue) — accuracy-based construction is suboptimal for set coverage.
             </figcaption>
           </figure>
         </div>
@@ -226,7 +258,7 @@
             <img class="figure-image" src="website/img/motivation_oracle.png" alt="Oracle selector vs ScoreFlow"
                  style="max-width: 86%; margin-bottom:0.6rem;"/>
             <figcaption class="figure-caption" style="font-style: normal;">
-              <b>Figure 3.</b> Performance–cost comparison on DROP between ScoreFlow and an oracle selector over a static workflow and ScoreFlow. A substantial fraction of queries solved by ScoreFlow can be handled by the cheaper static workflow, so redundant query-level cost can be avoided.
+              <b>Figure 3.</b> Performance–cost comparison on DROP between ScoreFlow and an oracle that chooses, per query, between ScoreFlow and AFlow's best static workflow (higher score first, then lower cost). A substantial fraction of queries solved by ScoreFlow can be handled by the cheaper static workflow, so redundant query-level cost can be avoided.
             </figcaption>
           </figure>
         </div>
@@ -234,9 +266,10 @@
 
       <div class="content has-text-justified" style="max-width: 95%; font-size: 1.2em; margin: 1rem auto 0 auto; line-height: 1.55;">
         <p style="text-align:justify; color:rgb(31, 30, 30);">
-          Realizing this potential requires addressing two challenges that directly motivate the design of <span class="flowbank">FlowBank</span>:
-          <b>(1) Workflow pool construction</b> — traditional task-level methods optimize workflows for individual accuracy, which is suboptimal for building a high-coverage pool; and
-          <b>(2) Query-adaptive selection</b> — gains are realized only if the system efficiently routes each query to the right workflow at inference time.
+          Together, these findings motivate building a compact bank of complementary workflows and selecting among them adaptively. Realizing this requires addressing three challenges that directly motivate the design of <span class="flowbank">FlowBank</span>:
+          <b>(C1) Complementary bank construction</b> — a high-scoring workflow may repeat capabilities already covered by the bank, while a weaker specialist may solve otherwise uncovered queries, so search must discover workflows that complement the current pool;
+          <b>(C2) Compact portfolio curation</b> — retaining every discovered workflow enlarges the decision space, while keeping only individually strong workflows can discard useful complementary members; and
+          <b>(C3) Query-adaptive workflow selection</b> — the selector must identify a suitable portfolio member <i>before</i> observing its execution outcome, under a performance–cost trade-off.
         </p>
       </div>
     </div>
@@ -249,7 +282,7 @@
 
       <div class="content has-text-justified" style="max-width: 95%; font-size: 1.2em; margin: 0 auto 1.5rem auto; line-height: 1.55;">
         <p style="text-align:justify; color:rgb(31, 30, 30);">
-          <span class="flowbank">FlowBank</span> adopts a <b>portfolio-based</b> methodology for workflow deployment. Rather than searching for a single universally best workflow, we build, curate, and deploy a compact set of complementary workflows through three stages.
+          <span class="flowbank">FlowBank</span> adopts a <b>portfolio-based</b> methodology for workflow deployment. Rather than searching for a single universally best workflow, we build, curate, and deploy a compact set of complementary workflows through three stages. Workflow discovery, portfolio curation, and selector training are performed <b>offline</b>; <b>online</b> inference consists only of query embedding, workflow selection, and execution of the selected member.
         </p>
       </div>
 
@@ -273,7 +306,8 @@
             <p>Built on Monte Carlo tree search, <i>DiverseFlow</i> inherits AFlow's four-step search loop (select parent → propose new workflow in code space → evaluate → tag success/failure). It runs in two phases:</p>
             <p><b>Performance-oriented warm-up.</b> For the first $N_0$ rounds, a parent workflow is sampled with weight $\eta(\omega)=\sum_{q} e(\omega, q)$, so strong individual workflows are more likely to be expanded:</p>
             <p style="text-align:center;">$P(\omega_i)= \rho \cdot \frac{1}{n} + (1 - \rho) \cdot \frac{\exp(\alpha(\eta(\omega_i) - \eta_{\max}))}{\sum_{j}\exp(\alpha(\eta(\omega_j) - \eta_{\max}))}$</p>
-            <p><b>Complementarity-oriented expansion.</b> After warm-up, the weight switches to a query-weighted score $\sum_{q}\overline{\mu}(q)\,e(\omega, q)$, where the query difficulty weight $\mu(q) = \frac{1}{1+\sum_{i} e(\omega_i, q)}$ peaks at $1$ when no workflow solves $q$. This steers MCTS toward <b>under-covered queries</b>. We finally augment the pool with a ScoreFlow query-level workflow to form $\Omega_{\text{raw}}$.</p>
+            <p><b>Complementarity-oriented expansion.</b> After warm-up, the weight switches to a query-weighted score $\sum_{q}\overline{\mu}(q)\,e(\omega, q)$, where the query difficulty weight $\mu(q) = \frac{1}{1+\sum_{i} e(\omega_i, q)}$ peaks at $1$ when no workflow solves $q$. The weights are updated as the pool grows, steering MCTS toward <b>under-covered queries</b>.</p>
+            <p><b>Completing the pool with a dynamic candidate.</b> After search, we optionally add a query-level method as one additional candidate $\omega_{\text{dyn}}$, representing the complete generate-and-execute procedure. It is evaluated on the same training queries, recording performance and total generation-plus-execution cost in the same format as the static workflows, so CuraFlow can consider all candidates jointly. We use ScoreFlow as this candidate; the result is the raw pool $\Omega_{\text{raw}}$.</p>
           </div>
         </div>
 
@@ -283,9 +317,9 @@
           <div class="content has-text-justified" style="font-size: 1.12em; line-height: 1.55;">
             <p>Using the full pool is neither necessary nor desirable: many workflows are redundant and enlarging the pool yields diminishing coverage gains while raising selector burden. <i>CuraFlow</i> compresses $\Omega_{\text{raw}}$ into a compact portfolio. For each cardinality $k$, it finds the size-$k$ subset that maximizes coverage:</p>
             <p style="text-align:center;">$\Omega_k^* = \arg\max_{\Omega \subseteq \Omega_{\mathrm{raw}},\, |\Omega| = k} \mathrm{Coverage}(\Omega), \quad \mathrm{Coverage}(\Omega) = \frac{1}{|D|} \sum_{q\in D} \max_{\omega \in \Omega} e(\omega, q)$</p>
-            <p>Ties are broken toward the subset with the lowest mean pairwise correlation. Because coverage is <b>submodular</b>, marginal gains diminish, so we pick the smallest portfolio reaching a saturation ratio $\tau$ of the full pool's coverage:</p>
+            <p>Coverage is computed from the recorded per-query performance, so subset comparisons require no additional workflow executions. Ties are broken toward the subset with the lowest mean pairwise correlation, encouraging behavioral heterogeneity. Because coverage is <b>submodular</b>, marginal gains diminish, so we pick the smallest portfolio reaching a saturation ratio $\tau$ of the full pool's coverage:</p>
             <p style="text-align:center;">$k^*=\min\{k: \max_{|\Omega|=k}\mathrm{Coverage}(\Omega)\geq\tau\cdot\mathrm{Coverage}(\Omega_{\text{raw}})\}$</p>
-            <p>DiverseFlow improves <i>recall</i> of useful behaviors; CuraFlow improves <i>precision</i> and deployability.</p>
+            <p>When the threshold lies on a plateau of the coverage curve, both $\Omega^*_{k^*}$ and $\Omega^*_{k^*-1}$ are passed to the matching stage. DiverseFlow discovers workflows sequentially, while CuraFlow selects from the completed pool: later discoveries can change which earlier workflows are most useful in combination, so post-search curation finds high-coverage portfolios that early stopping would miss.</p>
           </div>
         </div>
 
@@ -293,9 +327,9 @@
           <span class="stage-tag">Stage 3 · Matching</span>
           <h3 class="title is-4" style="font-size: 1.4em; margin-bottom: 0.5em;">Graph-Based Query-Adaptive Matching</h3>
           <div class="content has-text-justified" style="font-size: 1.12em; line-height: 1.55;">
-            <p>We cast workflow selection as <b>edge-value prediction</b> on a query–workflow bipartite graph $G = (D \cup \Omega^*, E)$. Query nodes are initialized with text embeddings and workflow nodes with workflow-description embeddings; a heterogeneous GNN maps both into a shared space. Each edge carries a cost-aware supervision value:</p>
+            <p>At deployment the system knows the query and the portfolio, but not how any member will perform — and executing all members would defeat the purpose of selective reuse. Building on graph-based routing, we cast workflow selection as <b>edge-value prediction</b> on a query–workflow bipartite graph $G = (D \cup \Omega^*, E)$. Query nodes carry embeddings of their text and workflow nodes carry embeddings of natural-language descriptions of their behavior. Each edge carries a cost-aware supervision value:</p>
             <p style="text-align:center;">$v_{q,\omega} = (1 - \lambda) \cdot \tilde{e}_{q,\omega} + \lambda \cdot (1 - \tilde{c}_{q,\omega})$</p>
-            <p>where $\tilde{e}$ and $\tilde{c}$ are normalized performance and cost, and $\lambda$ controls the deployment trade-off. A 2-layer GNN encoder plus MLP decoder is trained with <b>masked edge prediction</b> under a per-edge BCE loss, naturally handling ties. At deployment, a new query is attached to the graph and routed by $\pi_\theta(q) = \arg\max_{\omega \in \Omega^*} f_\theta(q,\omega)$ — a single forward pass whose cost is negligible compared to executing any workflow.</p>
+            <p>where $\tilde{e}$ and $\tilde{c}$ are normalized performance and cost, and $\lambda$ controls the deployment trade-off. Unlike a single-winner classification target, these pairwise targets preserve supervision for every candidate and allow several workflows to be equally suitable. A heterogeneous 2-layer GNN encoder plus MLP decoder is trained with <b>masked edge prediction</b>, minimizing BCE with soft targets on the masked edges. At deployment, a new query is attached to the graph and routed by $\pi_\theta(q) = \arg\max_{\omega \in \Omega^*} f_\theta(q,\omega)$ (predicted ties favor the workflow with lower mean training cost) — a single forward pass whose cost is negligible compared to executing any workflow.</p>
           </div>
         </div>
       </div>
@@ -309,7 +343,7 @@
 
       <div class="content has-text-justified" style="max-width: 95%; font-size: 1.2em; margin: 0 auto 1.5rem auto; line-height: 1.55;">
         <p style="text-align:justify; color:rgb(31, 30, 30);">
-          We evaluate <span class="flowbank">FlowBank</span> on <b>five public benchmarks</b> spanning four domains: math reasoning (<b>MATH</b>, <b>AMC</b>), code generation (<b>MBPP</b>), question answering (<b>MMLU Pro</b>), and reading comprehension (<b>DROP</b>). Each benchmark is split into training and test sets with a 1:4 ratio. We use Qwen3-8B as the optimizer and GPT-4o mini (temperature 0) as a fixed executor across all workflows, comparing against 7 manually designed and 6 automated baselines.
+          We evaluate <span class="flowbank">FlowBank</span> on <b>five public benchmarks</b> spanning four domains: math reasoning (<b>MATH</b>, <b>AMC</b>), code generation (<b>MBPP</b>), question answering (<b>MMLU Pro</b>), and reading comprehension (<b>DROP</b>). Each benchmark is split into training and test sets with a 1:4 ratio. We use Qwen3-8B as the optimizer and GPT-4o mini (temperature 0) as a fixed executor across all workflows, comparing against 7 manually designed and 6 automated baselines. Stage 1 runs 30 search rounds with 7 warm-up rounds, Stage 2 fixes the saturation ratio at $\tau = 0.96$, and Stage 3 trains the selector over a grid of cost weights $\lambda$.
         </p>
       </div>
 
@@ -322,7 +356,7 @@
 
       <div class="container" style="max-width: 98%; margin: 1rem auto 0 auto;">
         <p style="text-align:center; font-style: italic; font-size: 0.95em; color:#555; margin-bottom: 0.6rem;">
-          <b>Table 1.</b> Performance &amp; Cost comparison across 5 benchmarks. <b>Bold</b> = best, <span class="u">underline</span> = second best (performance ranked across all methods; cost highlighted within the automated block and <span class="flowbank">FlowBank</span>). Cost unit: &times;10<sup>&minus;3</sup> $ per 1K tokens.
+          <b>Table 1.</b> Performance and online cost across five benchmarks. All results are averaged over three runs. Cost is reported in &times;10<sup>&minus;3</sup> USD per query. The Average columns are weighted by test-set size. <b>Bold</b> = best, <span class="u">underline</span> = second best (performance ranked across all methods; cost ranked among automated optimization methods and <span class="flowbank">FlowBank</span>).
         </p>
         <div style="overflow-x: auto; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px;">
           <table class="perf-table">
@@ -407,6 +441,37 @@
         </div>
       </div>
 
+      <h3 class="title is-4" style="text-align:left; max-width: 95%; margin: 2.5rem auto 1rem auto; font-size: 1.5em;">Effect of the Dynamic Candidate</h3>
+      <div class="content has-text-justified" style="max-width: 95%; font-size: 1.15em; margin: 0 auto 1rem auto; line-height: 1.55;">
+        <p style="text-align:justify; color:rgb(31, 30, 30);">
+          Removing ScoreFlow from the candidate pool before CuraFlow (and rerunning curation and selector training) lowers average performance by only <b>0.58</b> points (73.40 &rarr; 72.82), while average online cost falls from 1.65 to 1.27 — a reduction of about <b>23%</b>. The fully static configuration still surpasses the strongest baseline (70.40). ScoreFlow has limited exclusive coverage, so a fully static pool retains the main benefits of <span class="flowbank">FlowBank</span>, while dynamic generation offers an additional gain at higher online cost.
+        </p>
+      </div>
+      <div class="container" style="max-width: 98%; margin: 0 auto;">
+        <p style="text-align:center; font-style: italic; font-size: 0.95em; color:#555; margin-bottom: 0.6rem;">
+          <b>Table 3.</b> Effect of removing the ScoreFlow candidate from <span class="flowbank">FlowBank</span>. Cost in &times;10<sup>&minus;3</sup> USD per query; Average weighted by test-set size. <sup>&dagger;</sup>The original portfolios on MATH and MMLU Pro already exclude ScoreFlow, so their results are unchanged.
+        </p>
+        <div style="overflow-x: auto; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px;">
+          <table class="perf-table">
+            <thead>
+              <tr>
+                <th rowspan="2" style="text-align:left;">Method</th>
+                <th colspan="2">MATH</th><th colspan="2">AMC</th><th colspan="2">MBPP</th>
+                <th colspan="2">DROP</th><th colspan="2">MMLU Pro</th><th colspan="2">Average</th>
+              </tr>
+              <tr>
+                <th>Perf.</th><th>Cost</th><th>Perf.</th><th>Cost</th><th>Perf.</th><th>Cost</th>
+                <th>Perf.</th><th>Cost</th><th>Perf.</th><th>Cost</th><th>Perf.</th><th>Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="ours-row"><td>FlowBank</td><td>69.34</td><td>1.78</td><td>67.94</td><td>2.49</td><td>84.26</td><td>1.62</td><td>83.49</td><td>1.06</td><td>67.40</td><td>1.52</td><td>73.40</td><td>1.65</td></tr>
+              <tr><td>FlowBank w/o ScoreFlow</td><td>69.34<sup>&dagger;</sup></td><td>1.78</td><td>67.48</td><td>1.83</td><td>82.70</td><td>1.01</td><td>82.14</td><td>0.30</td><td>67.40<sup>&dagger;</sup></td><td>1.52</td><td>72.82</td><td>1.27</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <h3 class="title is-4" style="text-align:left; max-width: 95%; margin: 2.5rem auto 1rem auto; font-size: 1.5em;">Hyperparameter Effects</h3>
       <div class="content has-text-justified" style="max-width: 95%; font-size: 1.15em; margin: 0 auto 1rem auto; line-height: 1.55;">
         <p style="text-align:justify; color:rgb(31, 30, 30);">AMC performance rises from 61.07 at $K{=}1$ to 67.94 at $K{=}5$ before dipping at $K{=}6$, supporting a compact, diverse portfolio. On MMLU Pro, larger $\lambda$ steadily lowers cost while performance stays stable for $\lambda \in [0.1, 0.4]$ and drops at $\lambda{=}0.5$. Overall, <span class="flowbank">FlowBank</span> is robust to moderate $\lambda$ and maintains a strong trade-off without heavy tuning.</p>
@@ -418,6 +483,50 @@
           <b>Figure 6.</b> <b>Left:</b> impact of portfolio size $K$ on AMC. <b>Right:</b> impact of cost-regularization weight $\lambda$ on MMLU Pro.
         </figcaption>
       </figure>
+
+      <h3 class="title is-4" style="text-align:left; max-width: 95%; margin: 2.5rem auto 1rem auto; font-size: 1.5em;">Offline Cost Audit</h3>
+      <div class="content has-text-justified" style="max-width: 95%; font-size: 1.15em; margin: 0 auto 1rem auto; line-height: 1.55;">
+        <p style="text-align:justify; color:rgb(31, 30, 30);">
+          We audit offline costs on MATH under uniform token and GPU prices, covering workflow execution during search and evaluation, optimizer calls, model training, workflow descriptions, embeddings, curation, and selector training. The full configuration costs <b>\$36.97</b>, of which \$27.94 (about 76%) comes from the optional ScoreFlow pipeline. Without ScoreFlow the offline cost drops to <b>\$9.03</b> — comparable to AFlow (Qwen3-8B, \$8.96) and MaAS (\$8.39) — and on MATH test performance is unchanged at 69.34, since the deployed portfolio already excludes ScoreFlow. GNN selector training costs only \$0.02.
+        </p>
+      </div>
+      <div class="container" style="max-width: 95%; margin: 0 auto;">
+        <p style="text-align:center; font-style: italic; font-size: 0.95em; color:#555; margin-bottom: 0.8rem;">
+          <b>Table 4.</b> Offline cost audit on MATH. (a) Total offline cost comparison. (b) Component-wise breakdown of <span class="flowbank">FlowBank</span>. All costs in USD under uniform pricing.
+        </p>
+        <div class="cost-tables">
+          <div style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px;">
+            <p style="text-align:center; font-weight:bold; margin-bottom:0.4rem;">(a) Offline Cost Comparison</p>
+            <table class="perf-table">
+              <thead><tr><th style="text-align:left;">Method</th><th style="text-align:right;">Cost (\$)</th></tr></thead>
+              <tbody>
+                <tr><td>ADAS</td><td>11.56</td></tr>
+                <tr><td>AFlow (Qwen3-8B)</td><td>8.96</td></tr>
+                <tr><td>AFlow (GPT-4o)</td><td>13.41</td></tr>
+                <tr><td>MaAS</td><td>8.39</td></tr>
+                <tr><td>ScoreFlow</td><td>27.94</td></tr>
+                <tr class="ours-row sec-sep"><td>FlowBank</td><td>36.97</td></tr>
+                <tr class="ours-row"><td>FlowBank w/o ScoreFlow</td><td>9.03</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px;">
+            <p style="text-align:center; font-weight:bold; margin-bottom:0.4rem;">(b) <span class="flowbank">FlowBank</span> Cost Breakdown</p>
+            <table class="perf-table">
+              <thead><tr><th style="text-align:left;">Component</th><th style="text-align:right;">Cost (\$)</th></tr></thead>
+              <tbody>
+                <tr><td>DiverseFlow: workflow execution</td><td>8.95</td></tr>
+                <tr><td>DiverseFlow: optimizer calls</td><td>0.03</td></tr>
+                <tr><td>ScoreFlow: offline pipeline</td><td>27.94</td></tr>
+                <tr><td>Workflow descriptions</td><td>0.03</td></tr>
+                <tr><td>Embeddings computation</td><td>0.001</td></tr>
+                <tr><td>CuraFlow: selection (CPU)</td><td>&asymp; 0</td></tr>
+                <tr><td>GNN selector training</td><td>0.02</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -442,7 +551,7 @@
       <h2 class="title is-3" style="text-align:center; margin-bottom: 1.5rem; font-size: 2.3em;">Conclusion</h2>
       <div class="content has-text-justified" style="max-width: 95%; font-size: 1.18em; margin: 0 auto; line-height: 1.55;">
         <p style="text-align:justify; color:rgb(31, 30, 30);">
-          We revisit agentic workflow optimization from a different perspective: rather than choosing between a single workflow for all queries and synthesizing a new workflow per query, we recover query-level adaptivity through offline computation and reusable workflow assets. <span class="flowbank">FlowBank</span> operationalizes this with three stages — <i>Diversifying</i>, <i>Curating</i>, and <i>Matching</i> — that discover complementary workflows, distill them into a compact portfolio, and assign each query to the right workflow at inference time. Across five benchmarks, this precompute-and-reuse strategy delivers the strongest average performance among the evaluated methods while maintaining competitive cost.
+          We revisit agentic workflow optimization from a different perspective. Rather than choosing between a single workflow for all queries and synthesizing a new workflow for every query, we ask how to recover query-level adaptivity through offline computation and reusable workflow assets. <span class="flowbank">FlowBank</span> operationalizes this with three stages — <i>Diversifying</i>, <i>Curating</i>, and <i>Matching</i> — that discover complementary workflows, distill them into a compact portfolio, and assign each query to the right workflow at inference time. Across five benchmarks, this precompute-and-reuse strategy delivers the strongest average performance among the evaluated methods while maintaining competitive cost.
         </p>
       </div>
     </div>
@@ -453,13 +562,24 @@
     <div class="container is-max-desktop content" style="max-width: 80%; margin: 0 auto;">
       <h2 class="title is-3" style="text-align:center; font-size: 2.3em;">BibTeX</h2>
       <pre style="font-size: 1.0em;">
-@article{yuan2026flowbank,
-  title={FlowBank: Query-Adaptive Agentic Workflows Optimization through Precompute-and-Reuse},
+@inproceedings{yuan2026flowbank,
+  title={{FlowBank}: Query-Adaptive Agentic Workflows Optimization through Precompute-and-Reuse},
   author={Yuan, Lingzhi and Deng, Chenghao and Yu, Fangxu and Chakraborty, Souradip and Rostami, Mohammad and Huang, Furong},
-  journal={arXiv preprint arXiv:2606.11290},
-  year={2026}
+  booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+  year={2026},
+  url={https://openreview.net/forum?id=Nx2TulAMl6}
 }
       </pre>
+    </div>
+  </section>
+
+  <!-- Affiliations -->
+  <section class="affs" aria-label="Affiliations">
+    <span class="affs-lab">Affiliations</span>
+    <div class="affs-row">
+      <a href="https://umd.edu/" title="University of Maryland, College Park"><i class="lg"><img src="website/img/aff/umd.webp" alt="University of Maryland" style="height:40px" loading="lazy"></i><span><sup>1</sup>University of Maryland, College Park</span></a>
+      <a href="https://www.amazon.science/" title="Amazon"><i class="lg"><img src="website/img/aff/amazon.svg" alt="Amazon" style="height:34px; margin-top:8px;" loading="lazy"></i><span><sup>2</sup>Amazon</span></a>
+      <div title="All Purpose AI"><i class="lg"><img src="website/img/aff/allpurpose.svg" alt="All Purpose AI" style="height:28px" loading="lazy"></i><span><sup>&forall;</sup>All Purpose AI</span></div>
     </div>
   </section>
 
